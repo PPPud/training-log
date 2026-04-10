@@ -1,801 +1,785 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Training Log</title>
+<meta name="theme-color" content="#080b0f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="訓練日誌"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;background:#080b0f;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#fff;overflow-x:hidden;}
+.bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,#0a1f18 0%,transparent 45%),radial-gradient(ellipse at 85% 100%,#0a0f20 0%,transparent 45%);}
+.wrap{position:relative;max-width:500px;margin:0 auto;padding:36px 20px 100px;}
+header{text-align:center;margin-bottom:32px;}
+.eyebrow{font-size:9px;letter-spacing:0.5em;color:#1a3028;margin-bottom:8px;text-transform:uppercase;}
+h1{font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:0;background:linear-gradient(135deg,#00e5a0 0%,#4da6ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.today-date{font-size:12px;color:#2a3a30;margin-top:6px;}
+.count-label{font-size:11px;color:#1a3028;margin-top:3px;min-height:15px;}
+nav{display:flex;gap:5px;margin-bottom:28px;background:rgba(255,255,255,0.02);border-radius:12px;padding:4px;}
+nav button{flex:1;padding:10px 4px;border:none;border-radius:9px;font-size:13px;font-family:inherit;cursor:pointer;background:transparent;color:#333;font-weight:400;transition:all 0.2s;}
+nav button.active{background:rgba(0,229,160,0.1);color:#00e5a0;font-weight:600;}
+#app{}
+.sec-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.sec-title span{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;flex-shrink:0;}
+.sec-line{flex:1;height:1px;background:rgba(255,255,255,0.05);}
+.notice{padding:10px 14px;border-radius:10px;font-size:12px;margin-bottom:20px;}
+.notice.green{background:rgba(0,229,160,0.07);color:#00e5a0;border:1px solid rgba(0,229,160,0.18);}
+.notice.blue{background:rgba(77,166,255,0.07);color:#4da6ff;border:1px solid rgba(77,166,255,0.18);}
+.type-row{display:flex;gap:8px;margin-bottom:22px;}
+.mg-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.mini-tag{padding:5px 11px;border-radius:16px;font-size:11px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.07);background:transparent;color:#444;transition:all 0.15s;}
+.ex-card{background:rgba(255,255,255,0.03);border-radius:12px;padding:12px;margin-bottom:8px;}
+.ex-name-row{display:flex;gap:8px;margin-bottom:8px;}
+.ex-eq-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;}
+.eq-tag{padding:4px 9px;border-radius:14px;font-size:10px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#444;display:inline-flex;align-items:center;gap:3px;transition:all 0.15s;}
+.eq-tag.active{border-color:rgba(255,107,53,0.6);background:rgba(255,107,53,0.15);color:#ff6b35;}
+.ex-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+.inp{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:9px 11px;color:#fff;font-size:13px;font-family:inherit;outline:none;transition:border-color 0.2s;width:100%;}
+.inp:focus{border-color:rgba(0,229,160,0.5);}
+.inp::placeholder{color:#2a3a30;}
+textarea.inp{resize:none;line-height:1.6;overflow:hidden;}
+select.inp{cursor:pointer;color-scheme:dark;}
+.add-ex-btn{width:100%;padding:10px;border:1px dashed rgba(255,107,53,0.3);border-radius:10px;background:transparent;color:#ff6b35;font-size:12px;font-family:inherit;cursor:pointer;margin-top:2px;}
+.cardio-wrap{background:rgba(255,255,255,0.02);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:22px;}
+.cardio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.feel-row{display:flex;gap:6px;margin-bottom:22px;}
+.feel-btn{flex:1;padding:10px 2px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);cursor:pointer;text-align:center;}
+.feel-btn.active{border-color:#00e5a0;background:rgba(0,229,160,0.1);}
+.feel-emoji{font-size:18px;}
+.feel-lbl{font-size:9px;color:#444;margin-top:2px;}
+.feel-btn.active .feel-lbl{color:#00e5a0;}
+.save-btn{width:100%;padding:16px;border-radius:14px;font-size:15px;font-family:inherit;cursor:pointer;font-weight:600;letter-spacing:0.04em;transition:all 0.3s;border:1px solid rgba(0,229,160,0.2);background:linear-gradient(135deg,rgba(0,229,160,0.1),rgba(77,166,255,0.1));color:#00e5a0;}
+.save-btn.saved{border-color:rgba(0,229,160,0.4);background:rgba(0,229,160,0.15);}
+.save-btn.error{border-color:rgba(255,70,70,0.3);background:rgba(255,70,70,0.1);color:#ff5555;}
+.save-btn:active{opacity:0.8;}
+.rm-btn{background:rgba(255,70,70,0.12);border:1px solid rgba(255,70,70,0.25);border-radius:7px;padding:0 10px;color:#ff5555;font-size:13px;font-family:inherit;cursor:pointer;flex-shrink:0;}
+/* history */
+.backup-row{display:flex;gap:8px;margin-bottom:16px;}
+.bk-btn{flex:1;padding:10px;border:1px solid rgba(255,255,255,0.07);border-radius:10px;background:rgba(255,255,255,0.02);color:#666;font-size:12px;font-family:inherit;cursor:pointer;}
+.heatmap-grid{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}
+.hm-cell{width:11px;height:11px;border-radius:2px;}
+.hm-legend{display:flex;gap:12px;font-size:10px;color:#444;margin-bottom:16px;}
+.hm-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;}
+.search-wrap{position:relative;margin-bottom:14px;}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;}
+.search-inp{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:9px 14px 9px 34px;color:#fff;font-size:13px;font-family:inherit;outline:none;}
+.entry-card{width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;border-radius:14px;cursor:pointer;font-family:inherit;color:#fff;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);}
+.entry-card.today{background:rgba(0,229,160,0.05);border-color:rgba(0,229,160,0.18);}
+.entry-card:active{opacity:0.75;}
+.entry-date{font-size:13px;color:#999;margin-bottom:5px;}
+.entry-card.today .entry-date{color:#00e5a0;}
+.entry-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tag-pill{font-size:10px;padding:2px 8px;border-radius:10px;}
+.feel-big{font-size:22px;}
+.empty{text-align:center;padding:50px 20px;color:#333;}
+.empty-icon{font-size:36px;margin-bottom:12px;}
+/* detail */
+.back-btn{background:none;border:none;color:#555;cursor:pointer;font-size:13px;font-family:inherit;margin-bottom:20px;padding:0;}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.detail-actions{display:flex;gap:8px;flex-shrink:0;margin-left:10px;}
+.edit-btn{background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:6px 12px;color:#00e5a0;font-size:12px;font-family:inherit;cursor:pointer;}
+.del-btn{background:rgba(255,70,70,0.07);border:1px solid rgba(255,70,70,0.18);border-radius:8px;padding:6px 12px;color:#ff5555;font-size:12px;font-family:inherit;cursor:pointer;}
+.feel-card{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.02);border-radius:12px;margin-bottom:20px;}
+.detail-ex{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+.detail-ex-name{font-size:14px;font-weight:600;color:#eee;margin-bottom:6px;}
+.detail-ex-info{display:flex;gap:16px;font-size:12px;color:#555;}
+.detail-note{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px 14px;font-size:13px;color:#aaa;line-height:1.7;}
+.ts{font-size:11px;color:#333;margin-top:8px;}
+.spinner{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.spinner-label{font-size:9px;color:#444;letter-spacing:0.08em;text-transform:uppercase;}
+.spinner-ctrl{display:flex;align-items:center;gap:0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}
+.sp-btn{width:36px;height:36px;border:none;background:transparent;color:#00e5a0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;}
+.sp-btn:active{background:rgba(0,229,160,0.15);}
+.sp-val{min-width:44px;text-align:center;font-size:14px;font-weight:600;color:#fff;padding:0 4px;background:transparent;border:none;outline:none;font-family:inherit;}
+.del-confirm{margin-top:20px;padding:16px;border-radius:12px;background:rgba(255,70,70,0.07);border:1px solid rgba(255,70,70,0.18);}
+.del-confirm p{font-size:13px;color:#ff5555;margin-bottom:12px;}
+.del-btns{display:flex;gap:8px;}
+.del-yes{flex:1;padding:10px;border:1px solid rgba(255,70,70,0.3);border-radius:8px;background:rgba(255,70,70,0.14);color:#ff5555;font-size:13px;font-family:inherit;cursor:pointer;}
+.del-no{flex:1;padding:10px;border:1px solid rgba(255,255,255,0.07);border-radius:8px;background:rgba(255,255,255,0.03);color:#555;font-size:13px;font-family:inherit;cursor:pointer;}
+/* stats */
+.period-tabs{display:flex;gap:6px;margin-bottom:22px;}
+.period-tab{flex:1;padding:8px 4px;border-radius:20px;font-size:12px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#444;}
+.period-tab.active{border-color:rgba(0,229,160,0.3);background:rgba(0,229,160,0.08);color:#00e5a0;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.stat-box{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:14px;text-align:center;}
+.stat-num{font-size:30px;font-weight:700;}
+.stat-lbl{font-size:10px;color:#444;margin-top:4px;}
+.annual-box{background:linear-gradient(135deg,rgba(0,229,160,0.07),rgba(77,166,255,0.07));border:1px solid rgba(0,229,160,0.12);border-radius:14px;padding:20px;margin-bottom:10px;text-align:center;}
+.annual-num{font-size:44px;font-weight:800;background:linear-gradient(135deg,#00e5a0,#4da6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.bar-row{margin-bottom:8px;}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:4px;}
+.bar-track{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;}
+.bar-fill{height:100%;border-radius:3px;}
+.chart-wrap{background:rgba(255,255,255,0.02);border-radius:12px;padding:16px;}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-bottom:8px;}
+.chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.chart-bar-val{font-size:9px;font-weight:600;color:#4da6ff;}
+.chart-bar{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(to top,#4da6ff,#00e5a0);}
+.chart-dates{display:flex;gap:5px;}
+.chart-date{flex:1;text-align:center;font-size:9px;color:#333;}
+.chart-progress{margin-top:10px;text-align:center;font-size:12px;}
+.top-ex{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.02);border-radius:10px;margin-bottom:6px;}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:rgba(20,25,30,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 20px;font-size:13px;color:#fff;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;z-index:999;}
+.toast.show{opacity:1;}
+</style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="zh-TW"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"/&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
-<p class="p1">&lt;title&gt;Training Log&lt;/title&gt;</p>
-<p class="p1">&lt;meta name="theme-color" content="#080b0f"/&gt;</p>
-<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"/&gt;</p>
-<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/&gt;</p>
-<p class="p1">&lt;meta name="apple-mobile-web-app-title" content="訓練日誌"/&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}</p>
-<p class="p1">body{min-height:100vh;background:#080b0f;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;color:#fff;overflow-x:hidden;}</p>
-<p class="p1">.bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,#0a1f18 0%,transparent 45%),radial-gradient(ellipse at 85% 100%,#0a0f20 0%,transparent 45%);}</p>
-<p class="p1">.wrap{position:relative;max-width:500px;margin:0 auto;padding:36px 20px 100px;}</p>
-<p class="p1">header{text-align:center;margin-bottom:32px;}</p>
-<p class="p1">.eyebrow{font-size:9px;letter-spacing:0.5em;color:#1a3028;margin-bottom:8px;text-transform:uppercase;}</p>
-<p class="p1">h1{font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:0;background:linear-gradient(135deg,#00e5a0 0%,#4da6ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}</p>
-<p class="p1">.today-date{font-size:12px;color:#2a3a30;margin-top:6px;}</p>
-<p class="p1">.count-label{font-size:11px;color:#1a3028;margin-top:3px;min-height:15px;}</p>
-<p class="p1">nav{display:flex;gap:5px;margin-bottom:28px;background:rgba(255,255,255,0.02);border-radius:12px;padding:4px;}</p>
-<p class="p1">nav button{flex:1;padding:10px 4px;border:none;border-radius:9px;font-size:13px;font-family:inherit;cursor:pointer;background:transparent;color:#333;font-weight:400;transition:all 0.2s;}</p>
-<p class="p1">nav button.active{background:rgba(0,229,160,0.1);color:#00e5a0;font-weight:600;}</p>
-<p class="p1">#app{}</p>
-<p class="p1">.sec-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;}</p>
-<p class="p1">.sec-title span{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;flex-shrink:0;}</p>
-<p class="p1">.sec-line{flex:1;height:1px;background:rgba(255,255,255,0.05);}</p>
-<p class="p1">.notice{padding:10px 14px;border-radius:10px;font-size:12px;margin-bottom:20px;}</p>
-<p class="p1">.notice.green{background:rgba(0,229,160,0.07);color:#00e5a0;border:1px solid rgba(0,229,160,0.18);}</p>
-<p class="p1">.notice.blue{background:rgba(77,166,255,0.07);color:#4da6ff;border:1px solid rgba(77,166,255,0.18);}</p>
-<p class="p1">.type-row{display:flex;gap:8px;margin-bottom:22px;}</p>
-<p class="p1">.mg-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}</p>
-<p class="p1">.mini-tag{padding:5px 11px;border-radius:16px;font-size:11px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.07);background:transparent;color:#444;transition:all 0.15s;}</p>
-<p class="p1">.ex-card{background:rgba(255,255,255,0.03);border-radius:12px;padding:12px;margin-bottom:8px;}</p>
-<p class="p1">.ex-name-row{display:flex;gap:8px;margin-bottom:8px;}</p>
-<p class="p1">.ex-eq-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;}</p>
-<p class="p1">.eq-tag{padding:4px 9px;border-radius:14px;font-size:10px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#444;display:inline-flex;align-items:center;gap:3px;transition:all 0.15s;}</p>
-<p class="p1">.eq-tag.active{border-color:rgba(255,107,53,0.6);background:rgba(255,107,53,0.15);color:#ff6b35;}</p>
-<p class="p1">.ex-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}</p>
-<p class="p1">.inp{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:9px 11px;color:#fff;font-size:13px;font-family:inherit;outline:none;transition:border-color 0.2s;width:100%;}</p>
-<p class="p1">.inp:focus{border-color:rgba(0,229,160,0.5);}</p>
-<p class="p1">.inp::placeholder{color:#2a3a30;}</p>
-<p class="p1">textarea.inp{resize:none;line-height:1.6;overflow:hidden;}</p>
-<p class="p1">select.inp{cursor:pointer;color-scheme:dark;}</p>
-<p class="p1">.add-ex-btn{width:100%;padding:10px;border:1px dashed rgba(255,107,53,0.3);border-radius:10px;background:transparent;color:#ff6b35;font-size:12px;font-family:inherit;cursor:pointer;margin-top:2px;}</p>
-<p class="p1">.cardio-wrap{background:rgba(255,255,255,0.02);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:22px;}</p>
-<p class="p1">.cardio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}</p>
-<p class="p1">.feel-row{display:flex;gap:6px;margin-bottom:22px;}</p>
-<p class="p1">.feel-btn{flex:1;padding:10px 2px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);cursor:pointer;text-align:center;}</p>
-<p class="p1">.feel-btn.active{border-color:#00e5a0;background:rgba(0,229,160,0.1);}</p>
-<p class="p1">.feel-emoji{font-size:18px;}</p>
-<p class="p1">.feel-lbl{font-size:9px;color:#444;margin-top:2px;}</p>
-<p class="p1">.feel-btn.active .feel-lbl{color:#00e5a0;}</p>
-<p class="p1">.save-btn{width:100%;padding:16px;border-radius:14px;font-size:15px;font-family:inherit;cursor:pointer;font-weight:600;letter-spacing:0.04em;transition:all 0.3s;border:1px solid rgba(0,229,160,0.2);background:linear-gradient(135deg,rgba(0,229,160,0.1),rgba(77,166,255,0.1));color:#00e5a0;}</p>
-<p class="p1">.save-btn.saved{border-color:rgba(0,229,160,0.4);background:rgba(0,229,160,0.15);}</p>
-<p class="p1">.save-btn.error{border-color:rgba(255,70,70,0.3);background:rgba(255,70,70,0.1);color:#ff5555;}</p>
-<p class="p1">.save-btn:active{opacity:0.8;}</p>
-<p class="p1">.rm-btn{background:rgba(255,70,70,0.12);border:1px solid rgba(255,70,70,0.25);border-radius:7px;padding:0 10px;color:#ff5555;font-size:13px;font-family:inherit;cursor:pointer;flex-shrink:0;}</p>
-<p class="p1">/* history */</p>
-<p class="p1">.backup-row{display:flex;gap:8px;margin-bottom:16px;}</p>
-<p class="p1">.bk-btn{flex:1;padding:10px;border:1px solid rgba(255,255,255,0.07);border-radius:10px;background:rgba(255,255,255,0.02);color:#666;font-size:12px;font-family:inherit;cursor:pointer;}</p>
-<p class="p1">.heatmap-grid{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}</p>
-<p class="p1">.hm-cell{width:11px;height:11px;border-radius:2px;}</p>
-<p class="p1">.hm-legend{display:flex;gap:12px;font-size:10px;color:#444;margin-bottom:16px;}</p>
-<p class="p1">.hm-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;}</p>
-<p class="p1">.search-wrap{position:relative;margin-bottom:14px;}</p>
-<p class="p1">.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;}</p>
-<p class="p1">.search-inp{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:9px 14px 9px 34px;color:#fff;font-size:13px;font-family:inherit;outline:none;}</p>
-<p class="p1">.entry-card{width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;border-radius:14px;cursor:pointer;font-family:inherit;color:#fff;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);}</p>
-<p class="p1">.entry-card.today{background:rgba(0,229,160,0.05);border-color:rgba(0,229,160,0.18);}</p>
-<p class="p1">.entry-card:active{opacity:0.75;}</p>
-<p class="p1">.entry-date{font-size:13px;color:#999;margin-bottom:5px;}</p>
-<p class="p1">.entry-card.today .entry-date{color:#00e5a0;}</p>
-<p class="p1">.entry-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}</p>
-<p class="p1">.tag-pill{font-size:10px;padding:2px 8px;border-radius:10px;}</p>
-<p class="p1">.feel-big{font-size:22px;}</p>
-<p class="p1">.empty{text-align:center;padding:50px 20px;color:#333;}</p>
-<p class="p1">.empty-icon{font-size:36px;margin-bottom:12px;}</p>
-<p class="p1">/* detail */</p>
-<p class="p1">.back-btn{background:none;border:none;color:#555;cursor:pointer;font-size:13px;font-family:inherit;margin-bottom:20px;padding:0;}</p>
-<p class="p1">.detail-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}</p>
-<p class="p1">.detail-actions{display:flex;gap:8px;flex-shrink:0;margin-left:10px;}</p>
-<p class="p1">.edit-btn{background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:6px 12px;color:#00e5a0;font-size:12px;font-family:inherit;cursor:pointer;}</p>
-<p class="p1">.del-btn{background:rgba(255,70,70,0.07);border:1px solid rgba(255,70,70,0.18);border-radius:8px;padding:6px 12px;color:#ff5555;font-size:12px;font-family:inherit;cursor:pointer;}</p>
-<p class="p1">.feel-card{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.02);border-radius:12px;margin-bottom:20px;}</p>
-<p class="p1">.detail-ex{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px 14px;margin-bottom:8px;}</p>
-<p class="p1">.detail-ex-name{font-size:14px;font-weight:600;color:#eee;margin-bottom:6px;}</p>
-<p class="p1">.detail-ex-info{display:flex;gap:16px;font-size:12px;color:#555;}</p>
-<p class="p1">.detail-note{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px 14px;font-size:13px;color:#aaa;line-height:1.7;}</p>
-<p class="p1">.ts{font-size:11px;color:#333;margin-top:8px;}</p>
-<p class="p1">.spinner{display:flex;flex-direction:column;align-items:center;gap:4px;}</p>
-<p class="p1">.spinner-label{font-size:9px;color:#444;letter-spacing:0.08em;text-transform:uppercase;}</p>
-<p class="p1">.spinner-ctrl{display:flex;align-items:center;gap:0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}</p>
-<p class="p1">.sp-btn{width:36px;height:36px;border:none;background:transparent;color:#00e5a0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;}</p>
-<p class="p1">.sp-btn:active{background:rgba(0,229,160,0.15);}</p>
-<p class="p1">.sp-val{min-width:44px;text-align:center;font-size:14px;font-weight:600;color:#fff;padding:0 4px;background:transparent;border:none;outline:none;font-family:inherit;}</p>
-<p class="p1">.del-confirm{margin-top:20px;padding:16px;border-radius:12px;background:rgba(255,70,70,0.07);border:1px solid rgba(255,70,70,0.18);}</p>
-<p class="p1">.del-confirm p{font-size:13px;color:#ff5555;margin-bottom:12px;}</p>
-<p class="p1">.del-btns{display:flex;gap:8px;}</p>
-<p class="p1">.del-yes{flex:1;padding:10px;border:1px solid rgba(255,70,70,0.3);border-radius:8px;background:rgba(255,70,70,0.14);color:#ff5555;font-size:13px;font-family:inherit;cursor:pointer;}</p>
-<p class="p1">.del-no{flex:1;padding:10px;border:1px solid rgba(255,255,255,0.07);border-radius:8px;background:rgba(255,255,255,0.03);color:#555;font-size:13px;font-family:inherit;cursor:pointer;}</p>
-<p class="p1">/* stats */</p>
-<p class="p1">.period-tabs{display:flex;gap:6px;margin-bottom:22px;}</p>
-<p class="p1">.period-tab{flex:1;padding:8px 4px;border-radius:20px;font-size:12px;font-family:inherit;cursor:pointer;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#444;}</p>
-<p class="p1">.period-tab.active{border-color:rgba(0,229,160,0.3);background:rgba(0,229,160,0.08);color:#00e5a0;}</p>
-<p class="p1">.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}</p>
-<p class="p1">.stat-box{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:14px;text-align:center;}</p>
-<p class="p1">.stat-num{font-size:30px;font-weight:700;}</p>
-<p class="p1">.stat-lbl{font-size:10px;color:#444;margin-top:4px;}</p>
-<p class="p1">.annual-box{background:linear-gradient(135deg,rgba(0,229,160,0.07),rgba(77,166,255,0.07));border:1px solid rgba(0,229,160,0.12);border-radius:14px;padding:20px;margin-bottom:10px;text-align:center;}</p>
-<p class="p1">.annual-num{font-size:44px;font-weight:800;background:linear-gradient(135deg,#00e5a0,#4da6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}</p>
-<p class="p1">.bar-row{margin-bottom:8px;}</p>
-<p class="p1">.bar-label{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:4px;}</p>
-<p class="p1">.bar-track{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;}</p>
-<p class="p1">.bar-fill{height:100%;border-radius:3px;}</p>
-<p class="p1">.chart-wrap{background:rgba(255,255,255,0.02);border-radius:12px;padding:16px;}</p>
-<p class="p1">.chart-bars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-bottom:8px;}</p>
-<p class="p1">.chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}</p>
-<p class="p1">.chart-bar-val{font-size:9px;font-weight:600;color:#4da6ff;}</p>
-<p class="p1">.chart-bar{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(to top,#4da6ff,#00e5a0);}</p>
-<p class="p1">.chart-dates{display:flex;gap:5px;}</p>
-<p class="p1">.chart-date{flex:1;text-align:center;font-size:9px;color:#333;}</p>
-<p class="p1">.chart-progress{margin-top:10px;text-align:center;font-size:12px;}</p>
-<p class="p1">.top-ex{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.02);border-radius:10px;margin-bottom:6px;}</p>
-<p class="p1">.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:rgba(20,25,30,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 20px;font-size:13px;color:#fff;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;z-index:999;}</p>
-<p class="p1">.toast.show{opacity:1;}</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1">&lt;div class="bg"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="eyebrow"&gt;訓練日誌&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;TRAINING LOG&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="today-date" id="today-date"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="count-label" id="count-label"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="active" id="nav-log" onclick="gotoView('log')"&gt;今天&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="nav-history" onclick="gotoView('history')"&gt;紀錄&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="nav-stats" onclick="gotoView('stats')"&gt;統計&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="app"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">var SK = "training-log-v1";</p>
-<p class="p1">var HISTORY_SK = "training-log-history-loaded";</p>
-<p class="p1">var AC = "#00e5a0", OR = "#ff6b35", BL = "#4da6ff", YL = "#ffd166";</p>
-<p class="p2"><br></p>
-<p class="p1">var EQ = [</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"barbell",<span class="Apple-converted-space">    </span>label:"槓鈴",<span class="Apple-converted-space">    </span>icon:"🏋️"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"dumbbell", <span class="Apple-converted-space">  </span>label:"啞鈴",<span class="Apple-converted-space">    </span>icon:"💪"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"kettlebell", label:"壺鈴",<span class="Apple-converted-space">    </span>icon:"⚫"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"cable",<span class="Apple-converted-space">      </span>label:"滑輪",<span class="Apple-converted-space">    </span>icon:"🔗"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"machine",<span class="Apple-converted-space">    </span>label:"機械",<span class="Apple-converted-space">    </span>icon:"⚙️"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"bodyweight", label:"自重",<span class="Apple-converted-space">    </span>icon:"🤸"},</p>
-<p class="p1"><span class="Apple-converted-space">  </span>{id:"other",<span class="Apple-converted-space">      </span>label:"其他",<span class="Apple-converted-space">    </span>icon:"➕"}</p>
-<p class="p1">];</p>
-<p class="p1">var EQ_MAP = {};</p>
-<p class="p1">EQ.forEach(function(e){EQ_MAP[e.id]=e;});</p>
-<p class="p2"><br></p>
-<p class="p1">var MG = ["胸","背","肩","腿","臀","二頭","三頭","核心"];</p>
-<p class="p1">var FEEL = [{v:1,e:"😴",l:"累爆"},{v:2,e:"😓",l:"偏累"},{v:3,e:"💪",l:"正常"},{v:4,e:"🔥",l:"狀態好"},{v:5,e:"⚡",l:"巔峰"}];</p>
-<p class="p1">var FEEL_MAP = {};</p>
-<p class="p1">FEEL.forEach(function(f){FEEL_MAP[f.v]=f;});</p>
-<p class="p2"><br></p>
-<p class="p1">// ── Helpers ───────────────────────────────────────────────────────</p>
-<p class="p1">function p2(n){return ("0"+n).slice(-2);}</p>
-<p class="p1">function todayKey(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}</p>
-<p class="p1">function fmtDate(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"long"});}</p>
-<p class="p1">function fmtShort(s){var d=new Date(s+"T00:00:00");return (d.getMonth()+1)+"/"+d.getDate();}</p>
-<p class="p1">function loadDB(){try{return JSON.parse(localStorage.getItem(SK))||{};}catch(e){return {};}}</p>
-<p class="p1">function saveDB(d){try{localStorage.setItem(SK,JSON.stringify(d));return true;}catch(e){return false;}}</p>
-<p class="p1">function H(s){return (s||"").replace(/&amp;/g,"&amp;amp;").replace(/&lt;/g,"&amp;lt;").replace(/&gt;/g,"&amp;gt;").replace(/"/g,"&amp;quot;");}</p>
-<p class="p1">function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2500);}</p>
-<p class="p1">function blankEx(){return {name:"",sets:"",reps:"",weight:"",equipment:"barbell"};}</p>
-<p class="p1">function blankSession(){return {type:"strength",muscleGroups:[],exercises:[blankEx()],cardio:{activity:"",duration:"",distance:""},feel:3,note:"",savedAt:null};}</p>
-<p class="p1">function copySession(s){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(!s) return blankSession();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return {type:s.type||"strength",muscleGroups:(s.muscleGroups||[]).slice(),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>exercises:(s.exercises||[blankEx()]).map(function(e){return {name:e.name||"",sets:e.sets||"",reps:e.reps||"",weight:e.weight||"",equipment:e.equipment||"barbell"};}),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>cardio:{activity:(s.cardio&amp;&amp;s.cardio.activity)||"",duration:(s.cardio&amp;&amp;s.cardio.duration)||"",distance:(s.cardio&amp;&amp;s.cardio.distance)||""},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>feel:s.feel||3,note:s.note||"",savedAt:s.savedAt||null};</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── State ─────────────────────────────────────────────────────────</p>
-<p class="p1">var TK = todayKey();</p>
-<p class="p1">var DB = loadDB();</p>
-<p class="p1">var view = "log";</p>
-<p class="p1">var session = copySession(DB[TK]);</p>
-<p class="p1">var editDate = null;</p>
-<p class="p1">var detailDate = null;</p>
-<p class="p1">var showDelConfirm = false;</p>
-<p class="p1">var autoTimer = null;</p>
-<p class="p1">var searchQ = "";</p>
-<p class="p1">var statPeriod = "week";</p>
-<p class="p1">var trackEx = "";</p>
-<p class="p1">var searchComposing = false;</p>
-<p class="p2"><br></p>
-<p class="p1">// ── Load history data once ────────────────────────────────────────</p>
-<p class="p1">function loadHistoryData(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(localStorage.getItem(HISTORY_SK)) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var history = {"2026-04-10":{"type":"both","muscleGroups":["腿","胸"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"20","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"}],"cardio":{"activity":"室內爬坡","duration":"20","distance":"1"},"feel":3,"note":"心律 126-147 bpm","savedAt":"2026-04-10T00:00:00.000Z"},"2026-01-23":{"type":"strength","muscleGroups":["腿","胸","三頭"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"},{"name":"三頭伸展","sets":"4","reps":"12","weight":"6.5","equipment":"dumbbell"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第20次","savedAt":"2026-01-23T00:00:00.000Z"},"2026-01-16":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"25","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"輔助引體向上","sets":"4","reps":"12","weight":"50","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第19次","savedAt":"2026-01-16T00:00:00.000Z"},"2025-12-01":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"SSB槓深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"分動式胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第18次","savedAt":"2025-12-01T00:00:00.000Z"},"2025-11-24":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"高腳杯深蹲","sets":"4","reps":"12","weight":"20.4","equipment":"kettlebell"},{"name":"後勾腿旋轉弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"輔助引體向上","sets":"4","reps":"8","weight":"47","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第17次，45磅≈20.4kg","savedAt":"2025-11-24T00:00:00.000Z"},"2025-11-11":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"胸推","sets":"4","reps":"12","weight":"15","equipment":"dumbbell"},{"name":"飛鳥","sets":"4","reps":"12","weight":"10","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第15次","savedAt":"2025-11-11T00:00:00.000Z"},"2025-11-03":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"高腳杯深蹲","sets":"4","reps":"12","weight":"20.4","equipment":"kettlebell"},{"name":"單腳硬舉(旋轉)","sets":"4","reps":"8","weight":"10","equipment":"dumbbell"},{"name":"滑輪下拉","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第14次","savedAt":"2025-11-03T00:00:00.000Z"},"2025-10-30":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"下胸胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"15","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"","savedAt":"2025-10-30T00:00:00.000Z"},"2025-10-15":{"type":"strength","muscleGroups":["腿"],"exercises":[{"name":"深蹲","sets":"1","reps":"12","weight":"30","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"40","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"60","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"80","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第12次，深蹲漸進加重 30→40→60→80kg","savedAt":"2025-10-15T00:00:00.000Z"},"2025-10-09":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"胸推","sets":"4","reps":"12","weight":"13.5","equipment":"dumbbell"},{"name":"飛鳥","sets":"4","reps":"12","weight":"7.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第11次","savedAt":"2025-10-09T00:00:00.000Z"},"2025-09-29":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"槓鈴硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"負重登階","sets":"4","reps":"12","weight":"8","equipment":"dumbbell"},{"name":"輔助引體向上","sets":"4","reps":"12","weight":"56","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第10次，槓鈴硬舉握不住","savedAt":"2025-09-29T00:00:00.000Z"}};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>for(var k in history){if(!DB[k]) DB[k]=history[k];}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>saveDB(DB);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(HISTORY_SK,"1");</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── Boot ──────────────────────────────────────────────────────────</p>
-<p class="p1">function boot(){</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>loadHistoryData();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("today-date").textContent = fmtDate(TK);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>updateHeader();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function(){});</p>
-<p class="p1">};</p>
-<p class="p2"><br></p>
-<p class="p1">function updateHeader(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var cnt = Object.keys(DB).length;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("count-label").textContent = cnt&gt;0 ? "累積 "+cnt+" 次訓練 ✦" : "";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("nav-history").textContent = "紀錄"+(cnt&gt;0?" ("+cnt+")":"");</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function gotoView(v){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>view=v; detailDate=null; editDate=null; showDelConfirm=false; searchQ="";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>["log","history","stats"].forEach(function(n){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("nav-"+n).className = n===v?"active":"";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function render(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html="";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(view==="log") html=renderLog();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>else if(view==="history"&amp;&amp;!detailDate&amp;&amp;!editDate) html=renderHistory();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>else if(view==="history"&amp;&amp;detailDate&amp;&amp;!editDate) html=renderDetail();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>else if(view==="history"&amp;&amp;editDate) html=renderEdit();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>else if(view==="stats") html=renderStats();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("app").innerHTML=html;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>postRender();</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function postRender(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Auto-resize all textareas</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll("textarea").forEach(function(t){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>t.style.height="auto"; t.style.height=t.scrollHeight+"px";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>t.addEventListener("input",function(){this.style.height="auto";this.style.height=this.scrollHeight+"px";});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Search input composition</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var si=document.getElementById("srch");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(si){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>si.addEventListener("compositionstart",function(){searchComposing=true;});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>si.addEventListener("compositionend",function(){searchComposing=false;searchQ=this.value;refreshHistoryList();});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>si.addEventListener("input",function(){if(!searchComposing){searchQ=this.value;refreshHistoryList();}});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── Shared form builder ───────────────────────────────────────────</p>
-<p class="p1">function renderSessionForm(s, saveId, saveLabel){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var hasS = s.type==="strength"||s.type==="both";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var hasC = s.type==="cardio"||s.type==="both";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html="";</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Type</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=secTitle("訓練類型","#00e5a0");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="type-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>[["strength","🏋️ 重訓",OR],["cardio","🏃 有氧",BL],["both","⚡ 綜合",AC]].forEach(function(t){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var active=s.type===t[0];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="mini-tag" style="'+(active?"border-color:"+t[2]+"80;background:"+t[2]+"15;color:"+t[2]:"")</p>
-<p class="p1"><span class="Apple-converted-space">      </span>+'" onclick="setSType(\''+t[0]+'\')"&gt;'+t[1]+'&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Muscle groups</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=secTitle("訓練部位","#666");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="mg-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>MG.forEach(function(mg){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var active=(s.muscleGroups||[]).indexOf(mg)&gt;=0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="mini-tag" style="'+(active?"border-color:"+YL+"80;background:"+YL+"15;color:"+YL:"")</p>
-<p class="p1"><span class="Apple-converted-space">      </span>+'" onclick="toggleMG(\''+H(mg)+'\')"&gt;'+H(mg)+'&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Exercises</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(hasS){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("重訓動作",OR);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>s.exercises.forEach(function(ex,i){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="ex-card"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="ex-name-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;input class="inp" style="flex:1" value="'+H(ex.name)+'" placeholder="動作名稱" oninput="setExField('+i+',\'name\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(s.exercises.length&gt;1) html+='&lt;button class="rm-btn" onclick="removeEx('+i+')"&gt;✕&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="ex-eq-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>EQ.forEach(function(eq){</p>
-<p class="p1"><span class="Apple-converted-space">        </span>var active=ex.equipment===eq.id;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html+='&lt;button class="eq-tag'+(active?" active":"")+'" onclick="setExField('+i+',\'equipment\',\''+eq.id+'\')"&gt;'+eq.icon+' '+eq.label+'&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="ex-nums"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;input class="inp" value="'+H(ex.sets)+'" placeholder="組數" oninput="setExField('+i+',\'sets\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;input class="inp" value="'+H(ex.reps)+'" placeholder="次數" oninput="setExField('+i+',\'reps\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;input class="inp" value="'+H(ex.weight)+'" placeholder="kg" oninput="setExField('+i+',\'weight\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="add-ex-btn" onclick="addEx()"&gt;＋ 新增動作&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Cardio</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(hasC){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("有氧紀錄",BL);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="cardio-wrap"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;input class="inp" value="'+H(s.cardio.activity)+'" placeholder="活動類型（跑步、爬坡、騎車…）" oninput="setCardio(\'activity\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="cardio-grid"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;input class="inp" value="'+H(s.cardio.duration)+'" placeholder="時間（分鐘）" oninput="setCardio(\'duration\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;input class="inp" value="'+H(s.cardio.distance)+'" placeholder="距離（km）" oninput="setCardio(\'distance\',this.value)"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Feeling</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=secTitle("今日狀態",YL);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="feel-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>FEEL.forEach(function(f){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var active=s.feel===f.v;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="feel-btn'+(active?" active":"")+'" onclick="setFeel('+f.v+')"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="feel-emoji"&gt;'+f.e+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="feel-lbl"&gt;'+f.l+'&lt;/div&gt;&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Note</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="margin-bottom:22px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=secTitle("備註","#555");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;textarea class="inp" placeholder="心率、感受、突破、或任何想記的事…" oninput="setNote(this.value)"&gt;'+H(s.note)+'&lt;/textarea&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;button class="save-btn" id="'+saveId+'" onclick="'+saveId+'()"&gt;'+saveLabel+'&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function secTitle(label,color){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return '&lt;div class="sec-title"&gt;&lt;span style="color:'+color+'"&gt;'+label+'&lt;/span&gt;&lt;div class="sec-line"&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── Session mutation (shared) ─────────────────────────────────────</p>
-<p class="p1">function getS(){return editDate?editSession:session;}</p>
-<p class="p2"><br></p>
-<p class="p1">var editSession = null;</p>
-<p class="p2"><br></p>
-<p class="p1">function setSType(t){getS().type=t;render();}</p>
-<p class="p1">function toggleMG(mg){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=getS(); var cur=s.muscleGroups||[];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var idx=cur.indexOf(mg);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(idx&gt;=0) cur.splice(idx,1); else cur.push(mg);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
-<p class="p1">}</p>
-<p class="p1">function setExField(i,field,val){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=getS(); s.exercises[i][field]=val; schedAuto();</p>
-<p class="p1">}</p>
-<p class="p1">function addEx(){getS().exercises.push(blankEx());render();}</p>
-<p class="p1">function removeEx(i){var s=getS();s.exercises.splice(i,1);render();}</p>
-<p class="p1">function setCardio(field,val){getS().cardio[field]=val;schedAuto();}</p>
-<p class="p1">function setFeel(v){getS().feel=v;render();}</p>
-<p class="p1">function setNote(val){getS().note=val;schedAuto();}</p>
-<p class="p2"><br></p>
-<p class="p1">function schedAuto(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>clearTimeout(autoTimer);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>autoTimer=setTimeout(function(){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var s=getS();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var date=editDate||TK;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>DB[date]={type:s.type,muscleGroups:(s.muscleGroups||[]).slice(),</p>
-<p class="p1"><span class="Apple-converted-space">      </span>exercises:s.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cardio:{activity:s.cardio.activity,duration:s.cardio.duration,distance:s.cardio.distance},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>feel:s.feel,note:s.note,savedAt:new Date().toISOString()};</p>
-<p class="p1"><span class="Apple-converted-space">    </span>saveDB(DB); updateHeader();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>},1500);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── LOG VIEW ──────────────────────────────────────────────────────</p>
-<p class="p1">function renderLog(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var already=DB[TK]&amp;&amp;DB[TK].savedAt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html=already?'&lt;div class="notice green"&gt;✓ 今天已有記錄，可繼續編輯&lt;/div&gt;':"";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=renderSessionForm(session,"doSave","儲存今天的訓練");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function doSave(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>DB[TK]={type:session.type,muscleGroups:(session.muscleGroups||[]).slice(),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>exercises:session.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>cardio:{activity:session.cardio.activity,duration:session.cardio.duration,distance:session.cardio.distance},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>feel:session.feel,note:session.note,savedAt:new Date().toISOString()};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var ok=saveDB(DB);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var btn=document.getElementById("doSave"); if(!btn) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(ok){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.className="save-btn saved"; btn.textContent="✓ 已儲存"; updateHeader();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function(){btn.className="save-btn";btn.textContent="儲存今天的訓練";},2500);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.className="save-btn error"; btn.textContent="儲存失敗";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function(){btn.className="save-btn";btn.textContent="儲存今天的訓練";},3000);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── HISTORY VIEW ──────────────────────────────────────────────────</p>
-<p class="p1">function renderHistory(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var allDates=Object.keys(DB).sort(function(a,b){return b&gt;a?1:-1;});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html='&lt;div class="backup-row"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;button class="bk-btn" onclick="doExport()"&gt;⬇ 備份&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;button class="bk-btn" onclick="document.getElementById(\'imp\').click()"&gt;⬆ 還原&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(event)"/&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Heatmap</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="heatmap-grid"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var today=new Date();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>for(var i=90;i&gt;=0;i--){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var d=new Date(today); d.setDate(d.getDate()-i);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var key=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var s=DB[key];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var bg=s?(s.type==="strength"?OR+"aa":s.type==="cardio"?BL+"aa":AC+"aa"):"rgba(255,255,255,0.04)";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="hm-cell" style="background:'+bg+'" title="'+fmtDate(key)+'"&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="hm-legend"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>[[OR,"重訓"],[BL,"有氧"],[AC,"綜合"]].forEach(function(c){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;span&gt;&lt;span class="hm-dot" style="background:'+c[0]+'aa"&gt;&lt;/span&gt;'+c[1]+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Search</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="search-wrap"&gt;&lt;span class="search-icon"&gt;🔍&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;input class="search-inp" id="srch" type="text" placeholder="搜尋動作、部位、備註…" value="'+H(searchQ)+'"/&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(allDates.length===0){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="empty"&gt;&lt;div class="empty-icon"&gt;🏋️&lt;/div&gt;&lt;p style="font-size:14px"&gt;還沒有訓練紀錄&lt;/p&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="font-size:11px;color:#333;margin-bottom:12px"&gt;共 '+allDates.length+' 次訓練&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div id="hist-list"&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function refreshHistoryList(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var el=document.getElementById("hist-list"); if(!el) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var allDates=Object.keys(DB).sort(function(a,b){return b&gt;a?1:-1;});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var filtered=searchQ?allDates.filter(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var s=DB[d];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var text=[(s.exercises||[]).map(function(e){return e.name;}).join(" "),</p>
-<p class="p1"><span class="Apple-converted-space">      </span>(s.cardio&amp;&amp;s.cardio.activity)||"",(s.note||""),(s.muscleGroups||[]).join(" "),d].join(" ").toLowerCase();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>return text.indexOf(searchQ.toLowerCase())&gt;=0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}):allDates;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(filtered.length===0){el.innerHTML='&lt;div style="text-align:center;padding:30px;color:#333;font-size:13px"&gt;找不到相關紀錄&lt;/div&gt;';return;}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html="";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>filtered.forEach(function(date){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var s=DB[date]; var isToday=date===TK;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var color=s.type==="strength"?OR:s.type==="cardio"?BL:AC;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var typeLabel=s.type==="strength"?"🏋️ 重訓":s.type==="cardio"?"🏃 有氧":"⚡ 綜合";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var exCount=(s.exercises||[]).filter(function(e){return e.name.trim();}).length;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var feel=FEEL_MAP[s.feel];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="entry-card'+(isToday?" today":"")+'" onclick="openDetail(\''+date+'\')"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="flex:1;min-width:0"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="entry-date"&gt;'+(isToday?"今天 · ":"")+fmtDate(date)+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="entry-tags"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;span class="tag-pill" style="color:'+color+';background:'+color+'18"&gt;'+typeLabel+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>(s.muscleGroups||[]).forEach(function(mg){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;span class="tag-pill" style="color:'+YL+';background:'+YL+'12"&gt;'+H(mg)+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(exCount&gt;0) html+='&lt;span style="font-size:10px;color:#444"&gt;'+exCount+' 個動作&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(s.cardio&amp;&amp;s.cardio.duration) html+='&lt;span style="font-size:10px;color:#444"&gt;'+H(s.cardio.duration)+' 分鐘&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="feel-big"&gt;'+(feel?feel.e:"")+'&lt;/div&gt;&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML=html;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function openDetail(date){detailDate=date;showDelConfirm=false;render();}</p>
-<p class="p2"><br></p>
-<p class="p1">function doExport(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var url=URL.createObjectURL(blob); var a=document.createElement("a");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>a.href=url; a.download="training_backup_"+TK+".json"; a.click(); URL.revokeObjectURL(url);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>showToast("✓ 備份已下載");</p>
-<p class="p1">}</p>
-<p class="p1">function doImport(ev){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var file=ev.target.files[0]; if(!file) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var r=new FileReader();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>r.onload=function(e){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>try{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var data=JSON.parse(e.target.result);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(typeof data!=="object"||Array.isArray(data)) throw 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(!confirm("確定要還原備份？")) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>for(var k in data) DB[k]=data[k];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveDB(DB); updateHeader(); render();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast("✓ 還原成功");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}catch{showToast("✗ 備份格式有誤");}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ev.target.value="";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>r.readAsText(file);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── DETAIL VIEW ───────────────────────────────────────────────────</p>
-<p class="p1">function renderDetail(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=DB[detailDate];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var color=s.type==="strength"?OR:s.type==="cardio"?BL:AC;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var typeLabel=s.type==="strength"?"🏋️ 重訓":s.type==="cardio"?"🏃 有氧":"⚡ 綜合";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var feel=FEEL_MAP[s.feel];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var filledEx=(s.exercises||[]).filter(function(e){return e.name.trim();});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html='&lt;button class="back-btn" onclick="backToHistory()"&gt;← 返回列表&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="detail-top"&gt;&lt;div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="font-size:13px;color:#666;margin-bottom:6px"&gt;'+fmtDate(detailDate)+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="display:flex;flex-wrap:wrap;gap:5px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;span class="tag-pill" style="color:'+color+';background:'+color+'18"&gt;'+typeLabel+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>(s.muscleGroups||[]).forEach(function(mg){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;span class="tag-pill" style="color:'+YL+';background:'+YL+'12"&gt;'+H(mg)+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="detail-actions"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;button class="edit-btn" onclick="openEdit(\''+detailDate+'\')"&gt;✎ 編輯&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;button class="del-btn" onclick="showDel()"&gt;刪除&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(feel){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="feel-card"&gt;&lt;div style="font-size:28px"&gt;'+feel.e+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div&gt;&lt;div style="font-size:11px;color:#444;margin-bottom:2px"&gt;今日狀態&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="font-size:15px;font-weight:600;color:#ddd"&gt;'+feel.l+'&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(filledEx.length){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("重訓動作",OR);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>filledEx.forEach(function(ex){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var eq=EQ_MAP[ex.equipment];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="detail-ex"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;span class="detail-ex-name"&gt;'+H(ex.name)+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(eq) html+='&lt;span class="tag-pill" style="color:'+OR+';background:'+OR+'18"&gt;'+eq.icon+' '+eq.label+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="detail-ex-info"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(ex.sets) html+='&lt;span&gt;組數 &lt;strong style="color:'+OR+'"&gt;'+H(ex.sets)+'&lt;/strong&gt;&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(ex.reps) html+='&lt;span&gt;次數 &lt;strong style="color:'+OR+'"&gt;'+H(ex.reps)+'&lt;/strong&gt;&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(ex.weight) html+='&lt;span&gt;重量 &lt;strong style="color:'+OR+'"&gt;'+H(ex.weight)+' kg&lt;/strong&gt;&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(s.cardio&amp;&amp;(s.cardio.activity||s.cardio.duration||s.cardio.distance)){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("有氧紀錄",BL);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="detail-ex"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(s.cardio.activity) html+='&lt;div class="detail-ex-name"&gt;'+H(s.cardio.activity)+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="detail-ex-info"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(s.cardio.duration) html+='&lt;span&gt;時間 &lt;strong style="color:'+BL+'"&gt;'+H(s.cardio.duration)+' 分&lt;/strong&gt;&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(s.cardio.distance) html+='&lt;span&gt;距離 &lt;strong style="color:'+BL+'"&gt;'+H(s.cardio.distance)+' km&lt;/strong&gt;&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(s.note){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("備註","#555");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="detail-note"&gt;'+H(s.note)+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(s.savedAt) html+='&lt;div class="ts"&gt;儲存於 '+new Date(s.savedAt).toLocaleString("zh-TW")+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(showDelConfirm){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="del-confirm"&gt;&lt;p&gt;確定要刪除這筆訓練紀錄嗎？&lt;/p&gt;&lt;div class="del-btns"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="del-yes" onclick="doDelete()"&gt;確定刪除&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="del-no" onclick="hideDel()"&gt;取消&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p1">function showDel(){showDelConfirm=true;render();}</p>
-<p class="p1">function hideDel(){showDelConfirm=false;render();}</p>
-<p class="p1">function doDelete(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var d=detailDate; delete DB[d]; saveDB(DB);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(d===TK) session=blankSession();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>updateHeader(); backToHistory(); showToast("已刪除此筆紀錄");</p>
-<p class="p1">}</p>
-<p class="p1">function backToHistory(){detailDate=null;showDelConfirm=false;render();}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── EDIT VIEW ─────────────────────────────────────────────────────</p>
-<p class="p1">function openEdit(date){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>editDate=date; editSession=copySession(DB[date]);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>detailDate=null; render();</p>
-<p class="p1">}</p>
-<p class="p1">function renderEdit(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html='&lt;button class="back-btn" onclick="cancelEdit()"&gt;← 取消&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="notice blue"&gt;✎ 編輯 '+fmtDate(editDate)+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=renderSessionForm(editSession,"doEditSave","儲存");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p1">function doEditSave(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=editSession;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>DB[editDate]={type:s.type,muscleGroups:(s.muscleGroups||[]).slice(),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>exercises:s.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>cardio:{activity:s.cardio.activity,duration:s.cardio.duration,distance:s.cardio.distance},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>feel:s.feel,note:s.note,savedAt:new Date().toISOString()};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(editDate===TK) session=copySession(DB[TK]);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var ok=saveDB(DB);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var btn=document.getElementById("doEditSave"); if(!btn) return;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(ok){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.className="save-btn saved"; btn.textContent="✓ 已儲存"; updateHeader();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function(){var d=editDate;editDate=null;detailDate=d;render();},1000);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.className="save-btn error"; btn.textContent="儲存失敗";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function(){btn.className="save-btn";btn.textContent="儲存";},3000);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">}</p>
-<p class="p1">function cancelEdit(){var d=editDate;editDate=null;detailDate=d;render();}</p>
-<p class="p2"><br></p>
-<p class="p1">// ── STATS VIEW ────────────────────────────────────────────────────</p>
-<p class="p1">function renderStats(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var allDates=Object.keys(DB).sort(function(a,b){return a&gt;b?1:-1;});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var html='&lt;div class="period-tabs"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>["week","month","year"].forEach(function(p){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;button class="period-tab'+(statPeriod===p?" active":"")+'" onclick="setPeriod(\''+p+'\')"&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">      </span>(p==="week"?"本週":p==="month"?"本月":"今年")+'&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>var pDates=getPeriodDates();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var pSessions=pDates.filter(function(d){return !!DB[d];});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var sSessions=pSessions.filter(function(d){var t=DB[d].type;return t==="strength"||t==="both";});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var cSessions=pSessions.filter(function(d){var t=DB[d].type;return t==="cardio"||t==="both";});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var avgFeel=pSessions.length&gt;0?(pSessions.reduce(function(a,d){return a+(DB[d].feel||3);},0)/pSessions.length):0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var lbl=statPeriod==="week"?"本週":statPeriod==="month"?"本月":"今年";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var feelObj=avgFeel&gt;0?FEEL_MAP[Math.round(avgFeel)]:null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Overview</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div style="margin-bottom:24px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+=secTitle(lbl+"總覽",AC);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(statPeriod==="year"){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="annual-box"&gt;&lt;div class="annual-num"&gt;'+pSessions.length+'&lt;/div&gt;&lt;div style="font-size:12px;color:#555;margin-top:4px"&gt;次訓練&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="stat-grid"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="stat-box"&gt;&lt;div class="stat-num" style="color:'+AC+'"&gt;'+pSessions.length+'&lt;/div&gt;&lt;div class="stat-lbl"&gt;'+lbl+'訓練次數&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div class="stat-box"&gt;&lt;div class="stat-num"&gt;'+(feelObj?feelObj.e:"—")+'&lt;/div&gt;&lt;div class="stat-lbl"&gt;平均狀態 '+(avgFeel&gt;0?avgFeel.toFixed(1):"—")+'&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="stat-grid" style="margin-top:8px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="stat-box" style="background:rgba(255,107,53,0.06);border-color:rgba(255,107,53,0.15)"&gt;&lt;div class="stat-num" style="color:'+OR+'"&gt;'+sSessions.length+'&lt;/div&gt;&lt;div class="stat-lbl"&gt;🏋️ 重訓&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;div class="stat-box" style="background:rgba(77,166,255,0.06);border-color:rgba(77,166,255,0.15)"&gt;&lt;div class="stat-num" style="color:'+BL+'"&gt;'+cSessions.length+'&lt;/div&gt;&lt;div class="stat-lbl"&gt;🏃 有氧&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>html+='&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Muscle groups</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var mgCount={};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>allDates.forEach(function(d){(DB[d].muscleGroups||[]).forEach(function(mg){mgCount[mg]=(mgCount[mg]||0)+1;});});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var topMg=Object.entries(mgCount).sort(function(a,b){return b[1]-a[1];});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var totalMg=topMg.reduce(function(a,e){return a+e[1];},0)||1;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(topMg.length){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:24px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("訓練部位分布",YL);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>topMg.forEach(function(entry){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var mg=entry[0],cnt=entry[1];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="bar-row"&gt;&lt;div class="bar-label"&gt;&lt;span&gt;'+H(mg)+'&lt;/span&gt;&lt;span style="color:'+YL+'"&gt;'+cnt+' 次&lt;/span&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="width:'+Math.round((cnt/totalMg)*100)+'%;background:linear-gradient(to right,'+YL+','+OR+')"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Equipment</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var eqCount={};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>allDates.forEach(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>(DB[d].exercises||[]).forEach(function(ex){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(ex.name.trim()&amp;&amp;ex.equipment) eqCount[ex.equipment]=(eqCount[ex.equipment]||0)+1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var topEq=Object.entries(eqCount).sort(function(a,b){return b[1]-a[1];});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var totalEq=topEq.reduce(function(a,e){return a+e[1];},0)||1;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(topEq.length){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:24px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("器材使用分布",OR);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>topEq.forEach(function(entry){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var eqId=entry[0],cnt=entry[1];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var eq=EQ_MAP[eqId]||{icon:"➕",label:eqId};</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="bar-row"&gt;&lt;div class="bar-label"&gt;&lt;span&gt;'+eq.icon+' '+eq.label+'&lt;/span&gt;&lt;span style="color:'+OR+'"&gt;'+cnt+' 組&lt;/span&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="width:'+Math.round((cnt/totalEq)*100)+'%;background:linear-gradient(to right,'+OR+','+YL+')"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Top exercises</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var exCount={};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>allDates.forEach(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>(DB[d].exercises||[]).forEach(function(ex){if(ex.name.trim()) exCount[ex.name]=(exCount[ex.name]||0)+1;});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var topEx=Object.entries(exCount).sort(function(a,b){return b[1]-a[1];}).slice(0,6);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(topEx.length){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:24px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("最常訓練的動作","#888");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>topEx.forEach(function(entry){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="top-ex"&gt;&lt;span style="font-size:13px;color:#ccc"&gt;'+H(entry[0])+'&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;span style="font-size:11px;color:'+OR+';background:rgba(255,107,53,0.12);padding:3px 10px;border-radius:10px"&gt;'+entry[1]+' 次&lt;/span&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Progress chart</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(topEx.length){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(!trackEx||!exCount[trackEx]) trackEx=topEx[0][0];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;div style="margin-bottom:24px"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+=secTitle("重量進度",BL);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;select class="inp" style="margin-bottom:12px" onchange="trackEx=this.value;render()"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>topEx.forEach(function(entry){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;option value="'+H(entry[0])+'"'+(trackEx===entry[0]?" selected":"")+'&gt;'+H(entry[0])+'&lt;/option&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/select&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var progDates=allDates.filter(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return (DB[d].exercises||[]).some(function(ex){return ex.name===trackEx&amp;&amp;ex.weight&amp;&amp;parseFloat(ex.weight)&gt;0;});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}).slice(-10);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var progData=progDates.map(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var exs=(DB[d].exercises||[]).filter(function(e){return e.name===trackEx&amp;&amp;e.weight;});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var maxW=Math.max.apply(null,exs.map(function(e){return parseFloat(e.weight)||0;}));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return {date:fmtShort(d),weight:maxW};</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(!progData.length){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div style="padding:20px;text-align:center;color:#333;font-size:13px"&gt;這個動作還沒有重量紀錄&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var maxW=Math.max.apply(null,progData.map(function(d){return d.weight;}));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var minW=Math.min.apply(null,progData.map(function(d){return d.weight;}));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var range=maxW-minW||1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;div class="chart-wrap"&gt;&lt;div class="chart-bars"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>progData.forEach(function(d){</p>
-<p class="p1"><span class="Apple-converted-space">        </span>var pct=Math.max(((d.weight-minW)/range)*70+10,10);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html+='&lt;div class="chart-bar-col"&gt;&lt;div class="chart-bar-val"&gt;'+d.weight+'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html+='&lt;div class="chart-bar" style="height:'+pct+'px"&gt;&lt;/div&gt;&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;&lt;div class="chart-dates"&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>progData.forEach(function(d){html+='&lt;div class="chart-date"&gt;'+d.date+'&lt;/div&gt;';});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(progData.length&gt;=2){</p>
-<p class="p1"><span class="Apple-converted-space">        </span>var first=progData[0].weight,last=progData[progData.length-1].weight;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>var diff=(last-first).toFixed(1);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html+='&lt;div class="chart-progress" style="color:'+(diff&gt;0?AC:"#ff5555")+'"&gt;'+(diff&gt;0?"↑":"↓")+' '+Math.abs(diff)+' kg '+(diff&gt;0?"進步":"退步")+'（對比最早紀錄）&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html+='&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>return html;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function getPeriodDates(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var today=new Date(); var keys=[];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(statPeriod==="week"){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for(var i=6;i&gt;=0;i--){var d=new Date(today);d.setDate(d.getDate()-i);keys.push(d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()));}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else if(statPeriod==="month"){</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var y=today.getFullYear(),m=today.getMonth()+1,days=new Date(y,m,0).getDate();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for(var i=1;i&lt;=days;i++) keys.push(y+"-"+p2(m)+"-"+p2(i));</p>
-<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var y=today.getFullYear();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for(var mo=1;mo&lt;=12;mo++){var days=new Date(y,mo,0).getDate();for(var i=1;i&lt;=days;i++){var k=y+"-"+p2(mo)+"-"+p2(i);if(k&lt;=TK)keys.push(k);}}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return keys;</p>
-<p class="p1">}</p>
-<p class="p1">function setPeriod(p){statPeriod=p;render();}</p>
-<p class="p2"><br></p>
-<p class="p1">function spinnerHTML(exIdx, field, val, unit, step, min, max){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var v = val||"0";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var num = parseFloat(v)||0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s = parseFloat(step)||1;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var lo = parseFloat(min)||0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var hi = parseFloat(max)||999;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var label = field==="sets"?"組數":field==="reps"?"次數":"重量";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>return '&lt;div class="spinner"&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;div class="spinner-label"&gt;'+label+'&lt;/div&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;div class="spinner-ctrl"&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;button class="sp-btn" onclick="spinChange('+exIdx+',&amp;quot;'+field+'&amp;quot;,'+(-s)+','+lo+','+hi+')"&gt;－&lt;/button&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;span class="sp-val" id="spv-'+exIdx+'-'+field+'"&gt;'+v+'&lt;/span&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;button class="sp-btn" onclick="spinChange('+exIdx+',&amp;quot;'+field+'&amp;quot;,'+s+','+lo+','+hi+')"&gt;＋&lt;/button&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;/div&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;div style="font-size:9px;color:#555;margin-top:2px"&gt;'+unit+'&lt;/div&gt;'+</p>
-<p class="p1"><span class="Apple-converted-space">    </span>'&lt;/div&gt;';</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function spinChange(exIdx, field, delta, min, max){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=getS();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var cur=parseFloat(s.exercises[exIdx][field])||0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var next=Math.round((cur+delta)*100)/100;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(next&lt;min) next=min;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(next&gt;max) next=max;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>s.exercises[exIdx][field]=String(next);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>// Update DOM without full re-render</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var el=document.getElementById("spv-"+exIdx+"-"+field);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>if(el) el.textContent=String(next);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>schedAuto();</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">window.onload=boot;</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<div class="bg"></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">訓練日誌</p>
+    <h1>TRAINING LOG</h1>
+    <p class="today-date" id="today-date"></p>
+    <p class="count-label" id="count-label"></p>
+  </header>
+  <nav>
+    <button class="active" id="nav-log" onclick="gotoView('log')">今天</button>
+    <button id="nav-history" onclick="gotoView('history')">紀錄</button>
+    <button id="nav-stats" onclick="gotoView('stats')">統計</button>
+  </nav>
+  <div id="app"></div>
+</div>
+<script>
+var SK = "training-log-v1";
+var HISTORY_SK = "training-log-history-loaded";
+var AC = "#00e5a0", OR = "#ff6b35", BL = "#4da6ff", YL = "#ffd166";
+
+var EQ = [
+  {id:"barbell",    label:"槓鈴",    icon:"🏋️"},
+  {id:"dumbbell",   label:"啞鈴",    icon:"💪"},
+  {id:"kettlebell", label:"壺鈴",    icon:"⚫"},
+  {id:"cable",      label:"滑輪",    icon:"🔗"},
+  {id:"machine",    label:"機械",    icon:"⚙️"},
+  {id:"bodyweight", label:"自重",    icon:"🤸"},
+  {id:"other",      label:"其他",    icon:"➕"}
+];
+var EQ_MAP = {};
+EQ.forEach(function(e){EQ_MAP[e.id]=e;});
+
+var MG = ["胸","背","肩","腿","臀","二頭","三頭","核心"];
+var FEEL = [{v:1,e:"😴",l:"累爆"},{v:2,e:"😓",l:"偏累"},{v:3,e:"💪",l:"正常"},{v:4,e:"🔥",l:"狀態好"},{v:5,e:"⚡",l:"巔峰"}];
+var FEEL_MAP = {};
+FEEL.forEach(function(f){FEEL_MAP[f.v]=f;});
+
+// ── Helpers ───────────────────────────────────────────────────────
+function p2(n){return ("0"+n).slice(-2);}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
+function fmtDate(s){var d=new Date(s+"T00:00:00");return d.toLocaleDateString("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"long"});}
+function fmtShort(s){var d=new Date(s+"T00:00:00");return (d.getMonth()+1)+"/"+d.getDate();}
+function loadDB(){try{return JSON.parse(localStorage.getItem(SK))||{};}catch(e){return {};}}
+function saveDB(d){try{localStorage.setItem(SK,JSON.stringify(d));return true;}catch(e){return false;}}
+function H(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2500);}
+function blankEx(){return {name:"",sets:"",reps:"",weight:"",equipment:"barbell"};}
+function blankSession(){return {type:"strength",muscleGroups:[],exercises:[blankEx()],cardio:{activity:"",duration:"",distance:""},feel:3,note:"",savedAt:null};}
+function copySession(s){
+  if(!s) return blankSession();
+  return {type:s.type||"strength",muscleGroups:(s.muscleGroups||[]).slice(),
+    exercises:(s.exercises||[blankEx()]).map(function(e){return {name:e.name||"",sets:e.sets||"",reps:e.reps||"",weight:e.weight||"",equipment:e.equipment||"barbell"};}),
+    cardio:{activity:(s.cardio&&s.cardio.activity)||"",duration:(s.cardio&&s.cardio.duration)||"",distance:(s.cardio&&s.cardio.distance)||""},
+    feel:s.feel||3,note:s.note||"",savedAt:s.savedAt||null};
+}
+
+// ── State ─────────────────────────────────────────────────────────
+var TK = todayKey();
+var DB = loadDB();
+var view = "log";
+var session = copySession(DB[TK]);
+var editDate = null;
+var detailDate = null;
+var showDelConfirm = false;
+var autoTimer = null;
+var searchQ = "";
+var statPeriod = "week";
+var trackEx = "";
+var searchComposing = false;
+
+// ── Load history data once ────────────────────────────────────────
+function loadHistoryData(){
+  if(localStorage.getItem(HISTORY_SK)) return;
+  var history = {"2026-04-10":{"type":"both","muscleGroups":["腿","胸"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"20","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"}],"cardio":{"activity":"室內爬坡","duration":"20","distance":"1"},"feel":3,"note":"心律 126-147 bpm","savedAt":"2026-04-10T00:00:00.000Z"},"2026-01-23":{"type":"strength","muscleGroups":["腿","胸","三頭"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"},{"name":"三頭伸展","sets":"4","reps":"12","weight":"6.5","equipment":"dumbbell"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第20次","savedAt":"2026-01-23T00:00:00.000Z"},"2026-01-16":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"25","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"輔助引體向上","sets":"4","reps":"12","weight":"50","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第19次","savedAt":"2026-01-16T00:00:00.000Z"},"2025-12-01":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"SSB槓深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"分動式胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"20","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第18次","savedAt":"2025-12-01T00:00:00.000Z"},"2025-11-24":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"高腳杯深蹲","sets":"4","reps":"12","weight":"20.4","equipment":"kettlebell"},{"name":"後勾腿旋轉弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"輔助引體向上","sets":"4","reps":"8","weight":"47","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第17次，45磅≈20.4kg","savedAt":"2025-11-24T00:00:00.000Z"},"2025-11-11":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"壺鈴硬舉","sets":"4","reps":"12","weight":"24","equipment":"kettlebell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"},{"name":"胸推","sets":"4","reps":"12","weight":"15","equipment":"dumbbell"},{"name":"飛鳥","sets":"4","reps":"12","weight":"10","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第15次","savedAt":"2025-11-11T00:00:00.000Z"},"2025-11-03":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"高腳杯深蹲","sets":"4","reps":"12","weight":"20.4","equipment":"kettlebell"},{"name":"單腳硬舉(旋轉)","sets":"4","reps":"8","weight":"10","equipment":"dumbbell"},{"name":"滑輪下拉","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第14次","savedAt":"2025-11-03T00:00:00.000Z"},"2025-10-30":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"下胸胸推","sets":"4","reps":"12","weight":"14","equipment":"dumbbell"},{"name":"下胸飛鳥","sets":"4","reps":"12","weight":"15","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"","savedAt":"2025-10-30T00:00:00.000Z"},"2025-10-15":{"type":"strength","muscleGroups":["腿"],"exercises":[{"name":"深蹲","sets":"1","reps":"12","weight":"30","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"40","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"60","equipment":"barbell"},{"name":"深蹲","sets":"1","reps":"12","weight":"80","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"後勾腿弓步蹲","sets":"4","reps":"12","weight":"6","equipment":"dumbbell"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第12次，深蹲漸進加重 30→40→60→80kg","savedAt":"2025-10-15T00:00:00.000Z"},"2025-10-09":{"type":"strength","muscleGroups":["腿","胸"],"exercises":[{"name":"深蹲","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"胸推","sets":"4","reps":"12","weight":"13.5","equipment":"dumbbell"},{"name":"飛鳥","sets":"4","reps":"12","weight":"7.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第11次","savedAt":"2025-10-09T00:00:00.000Z"},"2025-09-29":{"type":"strength","muscleGroups":["腿","背"],"exercises":[{"name":"槓鈴硬舉","sets":"4","reps":"12","weight":"30","equipment":"barbell"},{"name":"負重登階","sets":"4","reps":"12","weight":"8","equipment":"dumbbell"},{"name":"輔助引體向上","sets":"4","reps":"12","weight":"56","equipment":"machine"},{"name":"滑輪划船","sets":"4","reps":"12","weight":"21.5","equipment":"cable"}],"cardio":{"activity":"","duration":"","distance":""},"feel":3,"note":"第10次，槓鈴硬舉握不住","savedAt":"2025-09-29T00:00:00.000Z"}};
+  for(var k in history){if(!DB[k]) DB[k]=history[k];}
+  saveDB(DB);
+  localStorage.setItem(HISTORY_SK,"1");
+}
+
+// ── Boot ──────────────────────────────────────────────────────────
+function boot(){
+
+  loadHistoryData();
+  document.getElementById("today-date").textContent = fmtDate(TK);
+  updateHeader();
+  render();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function(){});
+};
+
+function updateHeader(){
+  var cnt = Object.keys(DB).length;
+  document.getElementById("count-label").textContent = cnt>0 ? "累積 "+cnt+" 次訓練 ✦" : "";
+  document.getElementById("nav-history").textContent = "紀錄"+(cnt>0?" ("+cnt+")":"");
+}
+
+function gotoView(v){
+  view=v; detailDate=null; editDate=null; showDelConfirm=false; searchQ="";
+  ["log","history","stats"].forEach(function(n){
+    document.getElementById("nav-"+n).className = n===v?"active":"";
+  });
+  render();
+}
+
+function render(){
+  var html="";
+  if(view==="log") html=renderLog();
+  else if(view==="history"&&!detailDate&&!editDate) html=renderHistory();
+  else if(view==="history"&&detailDate&&!editDate) html=renderDetail();
+  else if(view==="history"&&editDate) html=renderEdit();
+  else if(view==="stats") html=renderStats();
+  document.getElementById("app").innerHTML=html;
+  postRender();
+}
+
+function postRender(){
+  // Auto-resize all textareas
+  document.querySelectorAll("textarea").forEach(function(t){
+    t.style.height="auto"; t.style.height=t.scrollHeight+"px";
+    t.addEventListener("input",function(){this.style.height="auto";this.style.height=this.scrollHeight+"px";});
+  });
+  // Search input composition
+  var si=document.getElementById("srch");
+  if(si){
+    si.addEventListener("compositionstart",function(){searchComposing=true;});
+    si.addEventListener("compositionend",function(){searchComposing=false;searchQ=this.value;refreshHistoryList();});
+    si.addEventListener("input",function(){if(!searchComposing){searchQ=this.value;refreshHistoryList();}});
+  }
+}
+
+// ── Shared form builder ───────────────────────────────────────────
+function renderSessionForm(s, saveId, saveLabel){
+  var hasS = s.type==="strength"||s.type==="both";
+  var hasC = s.type==="cardio"||s.type==="both";
+  var html="";
+
+  // Type
+  html+='<div style="margin-bottom:22px">';
+  html+=secTitle("訓練類型","#00e5a0");
+  html+='<div class="type-row">';
+  [["strength","🏋️ 重訓",OR],["cardio","🏃 有氧",BL],["both","⚡ 綜合",AC]].forEach(function(t){
+    var active=s.type===t[0];
+    html+='<button class="mini-tag" style="'+(active?"border-color:"+t[2]+"80;background:"+t[2]+"15;color:"+t[2]:"")
+      +'" onclick="setSType(\''+t[0]+'\')">'+t[1]+'</button>';
+  });
+  html+='</div></div>';
+
+  // Muscle groups
+  html+='<div style="margin-bottom:22px">';
+  html+=secTitle("訓練部位","#666");
+  html+='<div class="mg-row">';
+  MG.forEach(function(mg){
+    var active=(s.muscleGroups||[]).indexOf(mg)>=0;
+    html+='<button class="mini-tag" style="'+(active?"border-color:"+YL+"80;background:"+YL+"15;color:"+YL:"")
+      +'" onclick="toggleMG(\''+H(mg)+'\')">'+H(mg)+'</button>';
+  });
+  html+='</div></div>';
+
+  // Exercises
+  if(hasS){
+    html+='<div style="margin-bottom:22px">';
+    html+=secTitle("重訓動作",OR);
+    s.exercises.forEach(function(ex,i){
+      html+='<div class="ex-card">';
+      html+='<div class="ex-name-row">';
+      html+='<input class="inp" style="flex:1" value="'+H(ex.name)+'" placeholder="動作名稱" oninput="setExField('+i+',\'name\',this.value)">';
+      if(s.exercises.length>1) html+='<button class="rm-btn" onclick="removeEx('+i+')">✕</button>';
+      html+='</div>';
+      html+='<div class="ex-eq-row">';
+      EQ.forEach(function(eq){
+        var active=ex.equipment===eq.id;
+        html+='<button class="eq-tag'+(active?" active":"")+'" onclick="setExField('+i+',\'equipment\',\''+eq.id+'\')">'+eq.icon+' '+eq.label+'</button>';
+      });
+      html+='</div>';
+      html+='<div class="ex-nums">';
+      html+='<input class="inp" value="'+H(ex.sets)+'" placeholder="組數" oninput="setExField('+i+',\'sets\',this.value)">';
+      html+='<input class="inp" value="'+H(ex.reps)+'" placeholder="次數" oninput="setExField('+i+',\'reps\',this.value)">';
+      html+='<input class="inp" value="'+H(ex.weight)+'" placeholder="kg" oninput="setExField('+i+',\'weight\',this.value)">';
+      html+='</div></div>';
+    });
+    html+='<button class="add-ex-btn" onclick="addEx()">＋ 新增動作</button>';
+    html+='</div>';
+  }
+
+  // Cardio
+  if(hasC){
+    html+='<div style="margin-bottom:22px">';
+    html+=secTitle("有氧紀錄",BL);
+    html+='<div class="cardio-wrap">';
+    html+='<input class="inp" value="'+H(s.cardio.activity)+'" placeholder="活動類型（跑步、爬坡、騎車…）" oninput="setCardio(\'activity\',this.value)">';
+    html+='<div class="cardio-grid">';
+    html+='<input class="inp" value="'+H(s.cardio.duration)+'" placeholder="時間（分鐘）" oninput="setCardio(\'duration\',this.value)">';
+    html+='<input class="inp" value="'+H(s.cardio.distance)+'" placeholder="距離（km）" oninput="setCardio(\'distance\',this.value)">';
+    html+='</div></div></div>';
+  }
+
+  // Feeling
+  html+='<div style="margin-bottom:22px">';
+  html+=secTitle("今日狀態",YL);
+  html+='<div class="feel-row">';
+  FEEL.forEach(function(f){
+    var active=s.feel===f.v;
+    html+='<button class="feel-btn'+(active?" active":"")+'" onclick="setFeel('+f.v+')">';
+    html+='<div class="feel-emoji">'+f.e+'</div>';
+    html+='<div class="feel-lbl">'+f.l+'</div></button>';
+  });
+  html+='</div></div>';
+
+  // Note
+  html+='<div style="margin-bottom:22px">';
+  html+=secTitle("備註","#555");
+  html+='<textarea class="inp" placeholder="心率、感受、突破、或任何想記的事…" oninput="setNote(this.value)">'+H(s.note)+'</textarea></div>';
+
+  html+='<button class="save-btn" id="'+saveId+'" onclick="'+saveId+'()">'+saveLabel+'</button>';
+  return html;
+}
+
+function secTitle(label,color){
+  return '<div class="sec-title"><span style="color:'+color+'">'+label+'</span><div class="sec-line"></div></div>';
+}
+
+// ── Session mutation (shared) ─────────────────────────────────────
+function getS(){return editDate?editSession:session;}
+
+var editSession = null;
+
+function setSType(t){getS().type=t;render();}
+function toggleMG(mg){
+  var s=getS(); var cur=s.muscleGroups||[];
+  var idx=cur.indexOf(mg);
+  if(idx>=0) cur.splice(idx,1); else cur.push(mg);
+  render();
+}
+function setExField(i,field,val){
+  var s=getS(); s.exercises[i][field]=val; schedAuto();
+}
+function addEx(){getS().exercises.push(blankEx());render();}
+function removeEx(i){var s=getS();s.exercises.splice(i,1);render();}
+function setCardio(field,val){getS().cardio[field]=val;schedAuto();}
+function setFeel(v){getS().feel=v;render();}
+function setNote(val){getS().note=val;schedAuto();}
+
+function schedAuto(){
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(function(){
+    var s=getS();
+    var date=editDate||TK;
+    DB[date]={type:s.type,muscleGroups:(s.muscleGroups||[]).slice(),
+      exercises:s.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),
+      cardio:{activity:s.cardio.activity,duration:s.cardio.duration,distance:s.cardio.distance},
+      feel:s.feel,note:s.note,savedAt:new Date().toISOString()};
+    saveDB(DB); updateHeader();
+  },1500);
+}
+
+// ── LOG VIEW ──────────────────────────────────────────────────────
+function renderLog(){
+  var already=DB[TK]&&DB[TK].savedAt;
+  var html=already?'<div class="notice green">✓ 今天已有記錄，可繼續編輯</div>':"";
+  html+=renderSessionForm(session,"doSave","儲存今天的訓練");
+  return html;
+}
+
+function doSave(){
+  DB[TK]={type:session.type,muscleGroups:(session.muscleGroups||[]).slice(),
+    exercises:session.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),
+    cardio:{activity:session.cardio.activity,duration:session.cardio.duration,distance:session.cardio.distance},
+    feel:session.feel,note:session.note,savedAt:new Date().toISOString()};
+  var ok=saveDB(DB);
+  var btn=document.getElementById("doSave"); if(!btn) return;
+  if(ok){
+    btn.className="save-btn saved"; btn.textContent="✓ 已儲存"; updateHeader();
+    setTimeout(function(){btn.className="save-btn";btn.textContent="儲存今天的訓練";},2500);
+  } else {
+    btn.className="save-btn error"; btn.textContent="儲存失敗";
+    setTimeout(function(){btn.className="save-btn";btn.textContent="儲存今天的訓練";},3000);
+  }
+}
+
+// ── HISTORY VIEW ──────────────────────────────────────────────────
+function renderHistory(){
+  var allDates=Object.keys(DB).sort(function(a,b){return b>a?1:-1;});
+  var html='<div class="backup-row">';
+  html+='<button class="bk-btn" onclick="doExport()">⬇ 備份</button>';
+  html+='<button class="bk-btn" onclick="document.getElementById(\'imp\').click()">⬆ 還原</button>';
+  html+='<input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(event)"/></div>';
+  // Heatmap
+  html+='<div class="heatmap-grid">';
+  var today=new Date();
+  for(var i=90;i>=0;i--){
+    var d=new Date(today); d.setDate(d.getDate()-i);
+    var key=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+    var s=DB[key];
+    var bg=s?(s.type==="strength"?OR+"aa":s.type==="cardio"?BL+"aa":AC+"aa"):"rgba(255,255,255,0.04)";
+    html+='<div class="hm-cell" style="background:'+bg+'" title="'+fmtDate(key)+'"></div>';
+  }
+  html+='</div>';
+  html+='<div class="hm-legend">';
+  [[OR,"重訓"],[BL,"有氧"],[AC,"綜合"]].forEach(function(c){
+    html+='<span><span class="hm-dot" style="background:'+c[0]+'aa"></span>'+c[1]+'</span>';
+  });
+  html+='</div>';
+  // Search
+  html+='<div class="search-wrap"><span class="search-icon">🔍</span>';
+  html+='<input class="search-inp" id="srch" type="text" placeholder="搜尋動作、部位、備註…" value="'+H(searchQ)+'"/></div>';
+
+  if(allDates.length===0){
+    html+='<div class="empty"><div class="empty-icon">🏋️</div><p style="font-size:14px">還沒有訓練紀錄</p></div>';
+  } else {
+    html+='<div style="font-size:11px;color:#333;margin-bottom:12px">共 '+allDates.length+' 次訓練</div>';
+    html+='<div id="hist-list"></div>';
+  }
+  return html;
+}
+
+function refreshHistoryList(){
+  var el=document.getElementById("hist-list"); if(!el) return;
+  var allDates=Object.keys(DB).sort(function(a,b){return b>a?1:-1;});
+  var filtered=searchQ?allDates.filter(function(d){
+    var s=DB[d];
+    var text=[(s.exercises||[]).map(function(e){return e.name;}).join(" "),
+      (s.cardio&&s.cardio.activity)||"",(s.note||""),(s.muscleGroups||[]).join(" "),d].join(" ").toLowerCase();
+    return text.indexOf(searchQ.toLowerCase())>=0;
+  }):allDates;
+  if(filtered.length===0){el.innerHTML='<div style="text-align:center;padding:30px;color:#333;font-size:13px">找不到相關紀錄</div>';return;}
+  var html="";
+  filtered.forEach(function(date){
+    var s=DB[date]; var isToday=date===TK;
+    var color=s.type==="strength"?OR:s.type==="cardio"?BL:AC;
+    var typeLabel=s.type==="strength"?"🏋️ 重訓":s.type==="cardio"?"🏃 有氧":"⚡ 綜合";
+    var exCount=(s.exercises||[]).filter(function(e){return e.name.trim();}).length;
+    var feel=FEEL_MAP[s.feel];
+    html+='<button class="entry-card'+(isToday?" today":"")+'" onclick="openDetail(\''+date+'\')">';
+    html+='<div style="flex:1;min-width:0">';
+    html+='<div class="entry-date">'+(isToday?"今天 · ":"")+fmtDate(date)+'</div>';
+    html+='<div class="entry-tags">';
+    html+='<span class="tag-pill" style="color:'+color+';background:'+color+'18">'+typeLabel+'</span>';
+    (s.muscleGroups||[]).forEach(function(mg){
+      html+='<span class="tag-pill" style="color:'+YL+';background:'+YL+'12">'+H(mg)+'</span>';
+    });
+    if(exCount>0) html+='<span style="font-size:10px;color:#444">'+exCount+' 個動作</span>';
+    if(s.cardio&&s.cardio.duration) html+='<span style="font-size:10px;color:#444">'+H(s.cardio.duration)+' 分鐘</span>';
+    html+='</div></div>';
+    html+='<div class="feel-big">'+(feel?feel.e:"")+'</div></button>';
+  });
+  el.innerHTML=html;
+}
+
+function openDetail(date){detailDate=date;showDelConfirm=false;render();}
+
+function doExport(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob); var a=document.createElement("a");
+  a.href=url; a.download="training_backup_"+TK+".json"; a.click(); URL.revokeObjectURL(url);
+  showToast("✓ 備份已下載");
+}
+function doImport(ev){
+  var file=ev.target.files[0]; if(!file) return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(typeof data!=="object"||Array.isArray(data)) throw 0;
+      if(!confirm("確定要還原備份？")) return;
+      for(var k in data) DB[k]=data[k];
+      saveDB(DB); updateHeader(); render();
+      showToast("✓ 還原成功");
+    }catch{showToast("✗ 備份格式有誤");}
+    ev.target.value="";
+  };
+  r.readAsText(file);
+}
+
+// ── DETAIL VIEW ───────────────────────────────────────────────────
+function renderDetail(){
+  var s=DB[detailDate];
+  var color=s.type==="strength"?OR:s.type==="cardio"?BL:AC;
+  var typeLabel=s.type==="strength"?"🏋️ 重訓":s.type==="cardio"?"🏃 有氧":"⚡ 綜合";
+  var feel=FEEL_MAP[s.feel];
+  var filledEx=(s.exercises||[]).filter(function(e){return e.name.trim();});
+  var html='<button class="back-btn" onclick="backToHistory()">← 返回列表</button>';
+  html+='<div class="detail-top"><div>';
+  html+='<div style="font-size:13px;color:#666;margin-bottom:6px">'+fmtDate(detailDate)+'</div>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:5px">';
+  html+='<span class="tag-pill" style="color:'+color+';background:'+color+'18">'+typeLabel+'</span>';
+  (s.muscleGroups||[]).forEach(function(mg){
+    html+='<span class="tag-pill" style="color:'+YL+';background:'+YL+'12">'+H(mg)+'</span>';
+  });
+  html+='</div></div>';
+  html+='<div class="detail-actions">';
+  html+='<button class="edit-btn" onclick="openEdit(\''+detailDate+'\')">✎ 編輯</button>';
+  html+='<button class="del-btn" onclick="showDel()">刪除</button></div></div>';
+  if(feel){
+    html+='<div class="feel-card"><div style="font-size:28px">'+feel.e+'</div>';
+    html+='<div><div style="font-size:11px;color:#444;margin-bottom:2px">今日狀態</div>';
+    html+='<div style="font-size:15px;font-weight:600;color:#ddd">'+feel.l+'</div></div></div>';
+  }
+  if(filledEx.length){
+    html+=secTitle("重訓動作",OR);
+    filledEx.forEach(function(ex){
+      var eq=EQ_MAP[ex.equipment];
+      html+='<div class="detail-ex">';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">';
+      html+='<span class="detail-ex-name">'+H(ex.name)+'</span>';
+      if(eq) html+='<span class="tag-pill" style="color:'+OR+';background:'+OR+'18">'+eq.icon+' '+eq.label+'</span>';
+      html+='</div>';
+      html+='<div class="detail-ex-info">';
+      if(ex.sets) html+='<span>組數 <strong style="color:'+OR+'">'+H(ex.sets)+'</strong></span>';
+      if(ex.reps) html+='<span>次數 <strong style="color:'+OR+'">'+H(ex.reps)+'</strong></span>';
+      if(ex.weight) html+='<span>重量 <strong style="color:'+OR+'">'+H(ex.weight)+' kg</strong></span>';
+      html+='</div></div>';
+    });
+  }
+  if(s.cardio&&(s.cardio.activity||s.cardio.duration||s.cardio.distance)){
+    html+=secTitle("有氧紀錄",BL);
+    html+='<div class="detail-ex">';
+    if(s.cardio.activity) html+='<div class="detail-ex-name">'+H(s.cardio.activity)+'</div>';
+    html+='<div class="detail-ex-info">';
+    if(s.cardio.duration) html+='<span>時間 <strong style="color:'+BL+'">'+H(s.cardio.duration)+' 分</strong></span>';
+    if(s.cardio.distance) html+='<span>距離 <strong style="color:'+BL+'">'+H(s.cardio.distance)+' km</strong></span>';
+    html+='</div></div>';
+  }
+  if(s.note){
+    html+=secTitle("備註","#555");
+    html+='<div class="detail-note">'+H(s.note)+'</div>';
+  }
+  if(s.savedAt) html+='<div class="ts">儲存於 '+new Date(s.savedAt).toLocaleString("zh-TW")+'</div>';
+  if(showDelConfirm){
+    html+='<div class="del-confirm"><p>確定要刪除這筆訓練紀錄嗎？</p><div class="del-btns">';
+    html+='<button class="del-yes" onclick="doDelete()">確定刪除</button>';
+    html+='<button class="del-no" onclick="hideDel()">取消</button></div></div>';
+  }
+  return html;
+}
+function showDel(){showDelConfirm=true;render();}
+function hideDel(){showDelConfirm=false;render();}
+function doDelete(){
+  var d=detailDate; delete DB[d]; saveDB(DB);
+  if(d===TK) session=blankSession();
+  updateHeader(); backToHistory(); showToast("已刪除此筆紀錄");
+}
+function backToHistory(){detailDate=null;showDelConfirm=false;render();}
+
+// ── EDIT VIEW ─────────────────────────────────────────────────────
+function openEdit(date){
+  editDate=date; editSession=copySession(DB[date]);
+  detailDate=null; render();
+}
+function renderEdit(){
+  var html='<button class="back-btn" onclick="cancelEdit()">← 取消</button>';
+  html+='<div class="notice blue">✎ 編輯 '+fmtDate(editDate)+'</div>';
+  html+=renderSessionForm(editSession,"doEditSave","儲存");
+  return html;
+}
+function doEditSave(){
+  var s=editSession;
+  DB[editDate]={type:s.type,muscleGroups:(s.muscleGroups||[]).slice(),
+    exercises:s.exercises.map(function(e){return {name:e.name,sets:e.sets,reps:e.reps,weight:e.weight,equipment:e.equipment};}),
+    cardio:{activity:s.cardio.activity,duration:s.cardio.duration,distance:s.cardio.distance},
+    feel:s.feel,note:s.note,savedAt:new Date().toISOString()};
+  if(editDate===TK) session=copySession(DB[TK]);
+  var ok=saveDB(DB);
+  var btn=document.getElementById("doEditSave"); if(!btn) return;
+  if(ok){
+    btn.className="save-btn saved"; btn.textContent="✓ 已儲存"; updateHeader();
+    setTimeout(function(){var d=editDate;editDate=null;detailDate=d;render();},1000);
+  } else {
+    btn.className="save-btn error"; btn.textContent="儲存失敗";
+    setTimeout(function(){btn.className="save-btn";btn.textContent="儲存";},3000);
+  }
+}
+function cancelEdit(){var d=editDate;editDate=null;detailDate=d;render();}
+
+// ── STATS VIEW ────────────────────────────────────────────────────
+function renderStats(){
+  var allDates=Object.keys(DB).sort(function(a,b){return a>b?1:-1;});
+  var html='<div class="period-tabs">';
+  ["week","month","year"].forEach(function(p){
+    html+='<button class="period-tab'+(statPeriod===p?" active":"")+'" onclick="setPeriod(\''+p+'\')">'+
+      (p==="week"?"本週":p==="month"?"本月":"今年")+'</button>';
+  });
+  html+='</div>';
+
+  var pDates=getPeriodDates();
+  var pSessions=pDates.filter(function(d){return !!DB[d];});
+  var sSessions=pSessions.filter(function(d){var t=DB[d].type;return t==="strength"||t==="both";});
+  var cSessions=pSessions.filter(function(d){var t=DB[d].type;return t==="cardio"||t==="both";});
+  var avgFeel=pSessions.length>0?(pSessions.reduce(function(a,d){return a+(DB[d].feel||3);},0)/pSessions.length):0;
+  var lbl=statPeriod==="week"?"本週":statPeriod==="month"?"本月":"今年";
+  var feelObj=avgFeel>0?FEEL_MAP[Math.round(avgFeel)]:null;
+
+  // Overview
+  html+='<div style="margin-bottom:24px">';
+  html+=secTitle(lbl+"總覽",AC);
+  if(statPeriod==="year"){
+    html+='<div class="annual-box"><div class="annual-num">'+pSessions.length+'</div><div style="font-size:12px;color:#555;margin-top:4px">次訓練</div></div>';
+  } else {
+    html+='<div class="stat-grid">';
+    html+='<div class="stat-box"><div class="stat-num" style="color:'+AC+'">'+pSessions.length+'</div><div class="stat-lbl">'+lbl+'訓練次數</div></div>';
+    html+='<div class="stat-box"><div class="stat-num">'+(feelObj?feelObj.e:"—")+'</div><div class="stat-lbl">平均狀態 '+(avgFeel>0?avgFeel.toFixed(1):"—")+'</div></div>';
+    html+='</div>';
+  }
+  html+='<div class="stat-grid" style="margin-top:8px">';
+  html+='<div class="stat-box" style="background:rgba(255,107,53,0.06);border-color:rgba(255,107,53,0.15)"><div class="stat-num" style="color:'+OR+'">'+sSessions.length+'</div><div class="stat-lbl">🏋️ 重訓</div></div>';
+  html+='<div class="stat-box" style="background:rgba(77,166,255,0.06);border-color:rgba(77,166,255,0.15)"><div class="stat-num" style="color:'+BL+'">'+cSessions.length+'</div><div class="stat-lbl">🏃 有氧</div></div>';
+  html+='</div></div>';
+
+  // Muscle groups
+  var mgCount={};
+  allDates.forEach(function(d){(DB[d].muscleGroups||[]).forEach(function(mg){mgCount[mg]=(mgCount[mg]||0)+1;});});
+  var topMg=Object.entries(mgCount).sort(function(a,b){return b[1]-a[1];});
+  var totalMg=topMg.reduce(function(a,e){return a+e[1];},0)||1;
+  if(topMg.length){
+    html+='<div style="margin-bottom:24px">';
+    html+=secTitle("訓練部位分布",YL);
+    topMg.forEach(function(entry){
+      var mg=entry[0],cnt=entry[1];
+      html+='<div class="bar-row"><div class="bar-label"><span>'+H(mg)+'</span><span style="color:'+YL+'">'+cnt+' 次</span></div>';
+      html+='<div class="bar-track"><div class="bar-fill" style="width:'+Math.round((cnt/totalMg)*100)+'%;background:linear-gradient(to right,'+YL+','+OR+')"></div></div></div>';
+    });
+    html+='</div>';
+  }
+
+  // Equipment
+  var eqCount={};
+  allDates.forEach(function(d){
+    (DB[d].exercises||[]).forEach(function(ex){
+      if(ex.name.trim()&&ex.equipment) eqCount[ex.equipment]=(eqCount[ex.equipment]||0)+1;
+    });
+  });
+  var topEq=Object.entries(eqCount).sort(function(a,b){return b[1]-a[1];});
+  var totalEq=topEq.reduce(function(a,e){return a+e[1];},0)||1;
+  if(topEq.length){
+    html+='<div style="margin-bottom:24px">';
+    html+=secTitle("器材使用分布",OR);
+    topEq.forEach(function(entry){
+      var eqId=entry[0],cnt=entry[1];
+      var eq=EQ_MAP[eqId]||{icon:"➕",label:eqId};
+      html+='<div class="bar-row"><div class="bar-label"><span>'+eq.icon+' '+eq.label+'</span><span style="color:'+OR+'">'+cnt+' 組</span></div>';
+      html+='<div class="bar-track"><div class="bar-fill" style="width:'+Math.round((cnt/totalEq)*100)+'%;background:linear-gradient(to right,'+OR+','+YL+')"></div></div></div>';
+    });
+    html+='</div>';
+  }
+
+  // Top exercises
+  var exCount={};
+  allDates.forEach(function(d){
+    (DB[d].exercises||[]).forEach(function(ex){if(ex.name.trim()) exCount[ex.name]=(exCount[ex.name]||0)+1;});
+  });
+  var topEx=Object.entries(exCount).sort(function(a,b){return b[1]-a[1];}).slice(0,6);
+  if(topEx.length){
+    html+='<div style="margin-bottom:24px">';
+    html+=secTitle("最常訓練的動作","#888");
+    topEx.forEach(function(entry){
+      html+='<div class="top-ex"><span style="font-size:13px;color:#ccc">'+H(entry[0])+'</span>';
+      html+='<span style="font-size:11px;color:'+OR+';background:rgba(255,107,53,0.12);padding:3px 10px;border-radius:10px">'+entry[1]+' 次</span></div>';
+    });
+    html+='</div>';
+  }
+
+  // Progress chart
+  if(topEx.length){
+    if(!trackEx||!exCount[trackEx]) trackEx=topEx[0][0];
+    html+='<div style="margin-bottom:24px">';
+    html+=secTitle("重量進度",BL);
+    html+='<select class="inp" style="margin-bottom:12px" onchange="trackEx=this.value;render()">';
+    topEx.forEach(function(entry){
+      html+='<option value="'+H(entry[0])+'"'+(trackEx===entry[0]?" selected":"")+'>'+H(entry[0])+'</option>';
+    });
+    html+='</select>';
+    var progDates=allDates.filter(function(d){
+      return (DB[d].exercises||[]).some(function(ex){return ex.name===trackEx&&ex.weight&&parseFloat(ex.weight)>0;});
+    }).slice(-10);
+    var progData=progDates.map(function(d){
+      var exs=(DB[d].exercises||[]).filter(function(e){return e.name===trackEx&&e.weight;});
+      var maxW=Math.max.apply(null,exs.map(function(e){return parseFloat(e.weight)||0;}));
+      return {date:fmtShort(d),weight:maxW};
+    });
+    if(!progData.length){
+      html+='<div style="padding:20px;text-align:center;color:#333;font-size:13px">這個動作還沒有重量紀錄</div>';
+    } else {
+      var maxW=Math.max.apply(null,progData.map(function(d){return d.weight;}));
+      var minW=Math.min.apply(null,progData.map(function(d){return d.weight;}));
+      var range=maxW-minW||1;
+      html+='<div class="chart-wrap"><div class="chart-bars">';
+      progData.forEach(function(d){
+        var pct=Math.max(((d.weight-minW)/range)*70+10,10);
+        html+='<div class="chart-bar-col"><div class="chart-bar-val">'+d.weight+'</div>';
+        html+='<div class="chart-bar" style="height:'+pct+'px"></div></div>';
+      });
+      html+='</div><div class="chart-dates">';
+      progData.forEach(function(d){html+='<div class="chart-date">'+d.date+'</div>';});
+      html+='</div>';
+      if(progData.length>=2){
+        var first=progData[0].weight,last=progData[progData.length-1].weight;
+        var diff=(last-first).toFixed(1);
+        html+='<div class="chart-progress" style="color:'+(diff>0?AC:"#ff5555")+'">'+(diff>0?"↑":"↓")+' '+Math.abs(diff)+' kg '+(diff>0?"進步":"退步")+'（對比最早紀錄）</div>';
+      }
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+
+  return html;
+}
+
+function getPeriodDates(){
+  var today=new Date(); var keys=[];
+  if(statPeriod==="week"){
+    for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(d.getDate()-i);keys.push(d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()));}
+  } else if(statPeriod==="month"){
+    var y=today.getFullYear(),m=today.getMonth()+1,days=new Date(y,m,0).getDate();
+    for(var i=1;i<=days;i++) keys.push(y+"-"+p2(m)+"-"+p2(i));
+  } else {
+    var y=today.getFullYear();
+    for(var mo=1;mo<=12;mo++){var days=new Date(y,mo,0).getDate();for(var i=1;i<=days;i++){var k=y+"-"+p2(mo)+"-"+p2(i);if(k<=TK)keys.push(k);}}
+  }
+  return keys;
+}
+function setPeriod(p){statPeriod=p;render();}
+
+function spinnerHTML(exIdx, field, val, unit, step, min, max){
+  var v = val||"0";
+  var num = parseFloat(v)||0;
+  var s = parseFloat(step)||1;
+  var lo = parseFloat(min)||0;
+  var hi = parseFloat(max)||999;
+  var label = field==="sets"?"組數":field==="reps"?"次數":"重量";
+  return '<div class="spinner">'+
+    '<div class="spinner-label">'+label+'</div>'+
+    '<div class="spinner-ctrl">'+
+    '<button class="sp-btn" onclick="spinChange('+exIdx+',&quot;'+field+'&quot;,'+(-s)+','+lo+','+hi+')">－</button>'+
+    '<span class="sp-val" id="spv-'+exIdx+'-'+field+'">'+v+'</span>'+
+    '<button class="sp-btn" onclick="spinChange('+exIdx+',&quot;'+field+'&quot;,'+s+','+lo+','+hi+')">＋</button>'+
+    '</div>'+
+    '<div style="font-size:9px;color:#555;margin-top:2px">'+unit+'</div>'+
+    '</div>';
+}
+
+function spinChange(exIdx, field, delta, min, max){
+  var s=getS();
+  var cur=parseFloat(s.exercises[exIdx][field])||0;
+  var next=Math.round((cur+delta)*100)/100;
+  if(next<min) next=min;
+  if(next>max) next=max;
+  s.exercises[exIdx][field]=String(next);
+  // Update DOM without full re-render
+  var el=document.getElementById("spv-"+exIdx+"-"+field);
+  if(el) el.textContent=String(next);
+  schedAuto();
+}
+
+window.onload=boot;
+</script>
 </body>
 </html>
